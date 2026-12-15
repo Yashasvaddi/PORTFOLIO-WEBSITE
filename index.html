@@ -6025,17 +6025,27 @@
           // Ambient particles never animate toward the YV shape - they stay
           // scattered in the background even when the letterform is fully formed.
           isAmbient,
-          ti: isAmbient ? 0 : (isEdge ? edgeSeq++ : fillSeq++)
+          ti: isAmbient ? 0 : (isEdge ? edgeSeq++ : fillSeq++),
+          // Physics state: dots start resting in a pile on the section floor.
+          rest: Math.pow(Math.random(), 2) * 70,
+          delay: Math.random() * 450,
+          x: 0, y: 0, vx: 0, vy: 0
         });
       }
+      particles.forEach((p) => { p.x = p.scatteredX; p.y = H - p.rest; });
+      let hoverStart = 0;
+      const GRAVITY = 0.35, BOUNCE = 0.42, FLOOR_FRICTION = 0.8, AIR = 0.995;
+      const SPRING = 0.018, SPRING_DAMP = 0.88; // softer spring = slower lift
 
       function draw() {
         ctx.clearRect(0, 0, W, H);
 
         const targetProgress = isHovered ? 1.0 : 0.0;
-        transitionProgress += (targetProgress - transitionProgress) * 0.08;
+        transitionProgress += (targetProgress - transitionProgress) * 0.04;
 
         const t = transitionProgress;
+        const now = performance.now();
+        let moving = false;
         particles.forEach((p) => {
           if (p.isAmbient) {
             // Stay put at the scattered position; dim harder while the YV is
@@ -6050,8 +6060,33 @@
 
           const list = p.isEdge ? yvEdge : yvFill;
           const target = list.length ? list[p.ti % list.length] : { x: W / 2, y: H / 2 };
-          const curX = p.scatteredX + (target.x - p.scatteredX) * t;
-          const curY = p.scatteredY + (target.y - p.scatteredY) * t;
+          const floor = H - p.rest;
+          if (reduceMotion) {
+            p.x = isHovered ? target.x : p.scatteredX;
+            p.y = isHovered ? target.y : floor;
+          } else if (isHovered && now - hoverStart > p.delay) {
+            // Lift: damped spring toward this dot's spot in the monogram.
+            p.vx = (p.vx + (target.x - p.x) * SPRING) * SPRING_DAMP;
+            p.vy = (p.vy + (target.y - p.y) * SPRING) * SPRING_DAMP;
+            p.x += p.vx; p.y += p.vy;
+            if (Math.abs(target.x - p.x) + Math.abs(target.y - p.y) > 0.3 ||
+                Math.abs(p.vx) + Math.abs(p.vy) > 0.05) moving = true;
+          } else {
+            // Fall: gravity, bounce on the floor, slide to a stop.
+            p.vy += GRAVITY;
+            p.vx *= AIR;
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > W) { p.vx = -p.vx * BOUNCE; p.x = Math.max(0, Math.min(W, p.x)); }
+            if (p.y >= floor) {
+              p.y = floor;
+              p.vy = Math.abs(p.vy) < 1.2 ? 0 : -p.vy * BOUNCE;
+              p.vx *= FLOOR_FRICTION;
+              if (Math.abs(p.vx) < 0.05) p.vx = 0;
+            }
+            if (p.vy !== 0 || p.vx !== 0 || p.y < floor) moving = true;
+          }
+          const curX = p.x;
+          const curY = p.y;
 
           // Scattered, every dot is the same light blue; as the letterform
           // resolves the outline dots darken toward the deep accent and go
@@ -6072,7 +6107,7 @@
         });
         ctx.globalAlpha = 1;
 
-        const settled = Math.abs(targetProgress - transitionProgress) < 0.001;
+        const settled = !moving && Math.abs(targetProgress - transitionProgress) < 0.001;
         if (!settled) {
           rafId = requestAnimationFrame(draw);
         } else {
@@ -6080,39 +6115,27 @@
         }
       }
 
-      const interactiveElements = [
-        contactSection.querySelector('.section-title'),
-        contactSection.querySelector('.section-eyebrow'),
-        contactSection.querySelector('.contact-copy'),
-        ...contactSection.querySelectorAll('.contact-item'),
-        contactSection.querySelector('.footer')
-      ].filter(Boolean);
-
-      let hoverTimeout = null;
 
       function startTransition(hoverState) {
         if (isHovered === hoverState) return;
         isHovered = hoverState;
+        if (hoverState) {
+          hoverStart = performance.now();
+        } else {
+          // Let go: each dot pops loose in a random direction, then falls.
+          particles.forEach((p) => {
+            if (p.isAmbient) return;
+            p.vx += (Math.random() - 0.5) * 6;
+            p.vy -= Math.random() * 4;
+          });
+        }
         if (!rafId) {
           rafId = requestAnimationFrame(draw);
         }
       }
 
-      interactiveElements.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          if (hoverTimeout) clearTimeout(hoverTimeout);
-          startTransition(true);
-        });
-        el.addEventListener('mouseleave', () => {
-          if (hoverTimeout) clearTimeout(hoverTimeout);
-          hoverTimeout = setTimeout(() => {
-            const anyHovered = interactiveElements.some(item => item.matches(':hover'));
-            if (!anyHovered) {
-              startTransition(false);
-            }
-          }, 50);
-        });
-      });
+      contactSection.addEventListener('mouseenter', () => startTransition(true));
+      contactSection.addEventListener('mouseleave', () => startTransition(false));
 
       window.addEventListener('resize', () => {
         resize();
