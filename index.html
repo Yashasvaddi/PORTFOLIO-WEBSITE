@@ -921,6 +921,22 @@
       border-radius: 10px;
     }
 
+    /* Unanswered tour prompt flies into the nav's Website Tour button. */
+    .tour-modal.docking {
+      transition: transform 700ms cubic-bezier(.6, 0, .3, 1), opacity 700ms ease;
+      transform-origin: center;
+    }
+
+    .btn-nav-download.tour-hint {
+      animation: tour-hint-pulse 900ms ease-out 2;
+    }
+
+    @keyframes tour-hint-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.55); transform: scale(1); }
+      40% { transform: scale(1.08); }
+      100% { box-shadow: 0 0 0 16px rgba(10, 132, 255, 0); transform: scale(1); }
+    }
+
     .hero {
       display: grid;
       align-items: center;
@@ -3226,6 +3242,74 @@
         display: flex;
       }
     }
+    /* Antigravity-style feel: light oversized type, free scrolling, softer
+       cards, black primary actions. Layout and behaviour are unchanged. */
+    h2.section-title {
+      font-family: 'DM Sans', Inter, system-ui, sans-serif;
+      font-size: clamp(32px, 4.4vw, 72px);
+      font-weight: 400;
+      letter-spacing: -0.022em;
+      line-height: 1.08;
+      margin-bottom: clamp(20px, 1.8vw, 36px);
+    }
+
+    .hero-name,
+    .intro-name {
+      font-family: 'DM Sans', Inter, system-ui, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+    }
+
+    .project-card .section-title,
+    .exp-company,
+    .award-event {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* Depth: a crisp border plus a two-layer shadow lifts cards off the page. */
+    .panel {
+      border-radius: 24px;
+      border-color: rgba(0, 0, 0, 0.09);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 14px 36px rgba(0, 0, 0, 0.09);
+    }
+
+    .about .stat-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.55) !important;
+      border-radius: 24px !important;
+    }
+
+    .about .stat-card .label-embossed {
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: #111111;
+      box-shadow: none;
+    }
+
+    .btn-primary:hover {
+      background: #2a2a2a;
+    }
+
+    .btn-secondary {
+      color: #1c1c1e;
+    }
+
+    /* Scroll-driven word reveal (see initWordReveal). */
+    .word-reveal .w {
+      opacity: 0.18;
+      transition: opacity 240ms ease;
+    }
+
+    .word-reveal .w.lit {
+      opacity: 1;
+    }
+
     /* Large displays: nothing above 1180px existed, so content stretched edge
        to edge or sat in a thin strip. Centre every section in one column and
        scale type up a step. */
@@ -4882,6 +4966,40 @@
     }
 
     let tourPromptWired = false;
+    let tourDockTimer = null;
+
+    // Nobody answered: shrink the prompt into the nav button so visitors
+    // learn where the tour lives, then pulse the button twice.
+    function dockTourPrompt() {
+      const modal = document.getElementById('tourModal');
+      const btn = document.querySelector('.btn-nav-download');
+      if (!modal || modal.style.display === 'none') return;
+      sessionStorage.setItem('tourAsked', '1');
+      const hide = () => {
+        modal.style.display = 'none';
+        modal.classList.remove('docking');
+        modal.style.transform = '';
+        modal.style.opacity = '';
+        modal.setAttribute('aria-hidden', 'true');
+        if (btn) {
+          btn.classList.remove('tour-hint');
+          void btn.offsetWidth;
+          btn.classList.add('tour-hint');
+        }
+      };
+      const to = btn && btn.getBoundingClientRect();
+      if (reduceMotion || !to || !to.width) { hide(); return; } // button hidden on phones
+      const from = modal.getBoundingClientRect();
+      const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+      const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+      modal.classList.add('docking');
+      requestAnimationFrame(() => {
+        modal.style.transform = `translate(${dx}px, ${dy}px) scale(${to.width / from.width})`;
+        modal.style.opacity = '0';
+      });
+      setTimeout(hide, 720);
+    }
+
     function showTourPrompt() {
       if (sessionStorage.getItem('tourAsked')) return;
       const modal = document.getElementById('tourModal');
@@ -4889,17 +5007,21 @@
       modal.style.display = 'grid';
       modal.style.pointerEvents = 'auto';
       modal.setAttribute('aria-hidden', 'false');
+      clearTimeout(tourDockTimer);
+      tourDockTimer = setTimeout(dockTourPrompt, 10000);
       if (tourPromptWired) return; // listeners already attached, avoid double-binding
       tourPromptWired = true;
       const yes = document.getElementById('tourYes');
       const no = document.getElementById('tourNo');
       yes.addEventListener('click', () => {
+        clearTimeout(tourDockTimer);
         sessionStorage.setItem('tourAsked', '1');
         modal.style.display = 'none';
         modal.setAttribute('aria-hidden', 'true');
         startTour();
       });
       no.addEventListener('click', () => {
+        clearTimeout(tourDockTimer);
         sessionStorage.setItem('tourAsked', '1');
         modal.style.display = 'none';
         modal.setAttribute('aria-hidden', 'true');
@@ -4938,8 +5060,48 @@
       const sidebar = document.getElementById('tourSidebar');
       const text = tourDescriptions[sectionId] || '';
       sidebar.innerHTML = `<div class="panel"><strong>${sectionId.toUpperCase()}</strong><div style="margin-top:8px;color:var(--text-secondary);">${text}</div><div style="margin-top:8px; text-align:right;"><button class="btn-secondary" id="tourSkip">Skip tour</button></div></div>`;
-      sidebar.classList.add('visible');
       document.getElementById('tourSkip').addEventListener('click', stopTour);
+      sidebar.classList.remove('visible');
+      // Wait for the scroll to the section to settle, then pick a spot.
+      tourSetTimeout(() => {
+        placeTourCard(sidebar, document.getElementById(sectionId));
+        sidebar.classList.add('visible');
+      }, 750);
+    }
+
+    // Try a few viewport spots and keep the one overlapping the least
+    // visible content of the section (text, cards, images).
+    function placeTourCard(card, section) {
+      const W = window.innerWidth, H = window.innerHeight, m = 24;
+      const w = card.offsetWidth, h = card.offsetHeight;
+      const navH = (topNav && topNav.offsetHeight) || 64;
+      const spots = [
+        [W - w - m - 24, H * 0.28],      // right, mid (clear of side dots)
+        [m, H * 0.28],                   // left, mid
+        [W - w - m - 72, H - h - m],     // bottom right, clear of chat button
+        [m, H - h - m],                  // bottom left
+        [W - w - m - 24, navH + m],      // top right, under the nav
+        [m, navH + m],                   // top left
+        [(W - w) / 2, H - h - m]         // bottom centre
+      ];
+      const boxes = section ? Array.from(section.querySelectorAll(
+        'h2, h3, p, li, .panel, .award-row, .hackathon-image-container, .tag, .btn-primary-black, .btn-secondary-light'
+      )).map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width && r.bottom > 0 && r.top < H) : [];
+      let best = spots[0], bestOverlap = Infinity;
+      spots.forEach(([x, y]) => {
+        let overlap = 0;
+        boxes.forEach((r) => {
+          const ox = Math.min(x + w, r.right) - Math.max(x, r.left);
+          const oy = Math.min(y + h, r.bottom) - Math.max(y, r.top);
+          if (ox > 0 && oy > 0) overlap += ox * oy;
+        });
+        if (overlap < bestOverlap) { bestOverlap = overlap; best = [x, y]; }
+      });
+      card.style.left = `${Math.max(m, best[0])}px`;
+      card.style.top = `${Math.max(navH, best[1])}px`;
+      card.style.right = 'auto';
+      card.style.bottom = 'auto';
     }
 
     function hideTourCard() {
@@ -6546,6 +6708,46 @@
       raf = requestAnimationFrame(frame);
     }
 
+    // Section headings light up word by word as they rise through the
+    // viewport. Opacity, not colour, so it works on the dark About panel too.
+    function initWordReveal() {
+      if (reduceMotion) return;
+      const titles = Array.from(document.querySelectorAll('h2.section-title'));
+      titles.forEach((el) => {
+        const words = el.textContent.trim().split(/\s+/);
+        el.textContent = '';
+        words.forEach((word, i) => {
+          const span = document.createElement('span');
+          span.className = 'w';
+          span.textContent = word;
+          el.appendChild(span);
+          if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+        });
+        el.classList.add('word-reveal');
+      });
+      let queued = false;
+      // Words only ever light up; everything resets once the visitor is back at the top.
+      const litCount = new Map(titles.map((el) => [el, 0]));
+      function update() {
+        queued = false;
+        const vh = window.innerHeight;
+        const atTop = (scrollContainer ? scrollContainer.scrollTop : window.scrollY) < 10;
+        titles.forEach((el) => {
+          const top = el.getBoundingClientRect().top;
+          // 0 when the heading enters at 90% of the viewport, 1 by 45%.
+          const progress = Math.min(1, Math.max(0, (vh * 0.9 - top) / (vh * 0.45)));
+          const spans = el.children;
+          const lit = atTop ? 0 : Math.max(litCount.get(el), Math.round(progress * spans.length));
+          litCount.set(el, lit);
+          for (let i = 0; i < spans.length; i++) spans[i].classList.toggle('lit', i < lit);
+        });
+      }
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      (scrollContainer || window).addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      update();
+    }
+
     window.addEventListener('load', () => {
       // start animated background
       // The original organism canvas is kept intact but stood down in favour
@@ -6561,6 +6763,7 @@
       try { initParticleField(); } catch (e) { /* noop */ }
       initPageLoadSequence();
       mountRevealObserver();
+      initWordReveal();
       initAboutScrub();
       initExperienceTimeline();
       initAwardsProximity();
