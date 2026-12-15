@@ -3226,6 +3226,54 @@
         display: flex;
       }
     }
+    /* Large displays: nothing above 1180px existed, so content stretched edge
+       to edge or sat in a thin strip. Centre every section in one column and
+       scale type up a step. */
+    @media (min-width: 1440px) {
+      :root {
+        --text-title: clamp(32px, 2.2vw, 44px);
+        --text-base: 17px;
+        --text-lg: 22px;
+      }
+
+      section {
+        padding-left: max(48px, calc((100% - 1400px) / 2));
+        padding-right: max(48px, calc((100% - 1400px) / 2));
+      }
+
+      .experience-shell,
+      .contact-list {
+        width: min(960px, 100%);
+      }
+
+      .project-rail {
+        overflow-x: visible;
+        cursor: default;
+      }
+
+      .project-card {
+        flex: 1 1 0;
+        width: auto;
+      }
+
+      .drag-hint {
+        display: none;
+      }
+
+      .hackathon-slider-container {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .hackathon-slider-viewport {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
   </style>
 </head>
 
