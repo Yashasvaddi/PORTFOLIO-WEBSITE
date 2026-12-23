@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products - Yashas Vaddi</title>
+  <meta name="description"
+    content="Software designed and built by Yashas Vaddi, starting with SecureVault AI: a private document vault with on-device AI for Windows, Mac and Android." />
+  <meta name="author" content="Yashas Vaddi" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://yashasvaddi.me/products/" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yashas Vaddi" />
+  <meta property="og:title" content="Products by Yashas Vaddi" />
+  <meta property="og:description"
+    content="Software designed and built by Yashas Vaddi, starting with SecureVault AI." />
+  <meta property="og:url" content="https://yashasvaddi.me/products/" />
+  <meta property="og:image" content="https://yashasvaddi.me/images/products/securevault-desktop.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+    rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SecureVault AI",
+    "url": "https://securevaultai.yashasvaddi.me/",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Windows, macOS, Android",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "@id": "https://yashasvaddi.me/#person", "name": "Yashas Vaddi" }
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #121317;
+      --ink-2: #45474d;
+      --muted: #6a6d75;
+      --line: rgba(0, 0, 0, 0.09);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --wrap: min(1280px, 100% - 48px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 400 17px/1.55 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #0a84ff; outline-offset: 3px; }
+
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    h1, h2, h3 { font-weight: 400; letter-spacing: -0.025em; text-wrap: balance; line-height: 1.06; }
+    p { text-wrap: pretty; }
+    .wrap { width: var(--wrap); margin-inline: auto; }
+
+    #auraCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.2s ease-out;
+      -webkit-mask-image: linear-gradient(#000 70%, transparent);
+      mask-image: linear-gradient(#000 70%, transparent);
+    }
+    #auraCanvas.is-live { opacity: 1; }
+
+    /* ── Nav ── */
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .nav .wrap { height: 60px; display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-right: auto; white-space: nowrap; }
+    .nav .link:hover, .menu > summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .menu { position: relative; }
+    .menu > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 10px 0; }
+    .menu > summary::-webkit-details-marker { display: none; }
+    .menu > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+    .menu[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+    .menu ul { position: absolute; top: 46px; right: -40px; width: 320px; padding: 10px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, .16); }
+    .menu li a { display: block; padding: 10px 14px; border-radius: 14px; }
+    .menu li a:hover { background: #f3f4f8; }
+    .menu li span { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; border: 1px solid transparent; border-radius: 99px; font-size: 16px; font-weight: 500; background: #121317; color: #fff; transition: background .2s, transform .1s; }
+    .btn:hover { background: #33353b; }
+    .btn:active { transform: scale(.98); }
+    .btn.light { background: #f0f1f5; color: var(--ink); }
+    .btn.light:hover { background: #e3e5ec; }
+    .btn.white { background: #fff; color: var(--ink); }
+    .btn.white:hover { background: #eef0f5; }
+    .btn.small { min-height: 40px; padding: 6px 18px; font-size: 14.5px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ── Opening ── */
+    .open { position: relative; min-height: 74svh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 72px 24px 88px; }
+    .open h1 { font-size: clamp(52px, 8vw, 128px); letter-spacing: -0.04em; line-height: 1; }
+    .open p { max-width: 600px; margin: 28px 0 34px; font-size: clamp(18px, 1.4vw, 21px); color: var(--ink-2); }
+    .open .actions { justify-content: center; }
+
+    /* ── SecureVault AI ── */
+    .star { position: relative; width: min(1480px, 100% - 32px); margin-inline: auto; border-radius: 40px; overflow: hidden; text-align: center; padding: clamp(48px, 6vw, 96px) clamp(20px, 5vw, 88px);
+      background: radial-gradient(50% 55% at 100% 100%, rgba(245, 182, 158, .9), transparent 72%), linear-gradient(175deg, #f7f6fd 0%, #dfe2f8 40%, #9cc0f3 100%); }
+    .badge { display: inline-block; font-size: 14px; font-weight: 600; border-radius: 99px; padding: 5px 14px; }
+    .star .badge { background: #0b1220; color: #fff; }
+    .star h2 { font-size: clamp(42px, 6vw, 96px); margin: 20px 0 18px; letter-spacing: -0.035em; }
+    .star .lead { max-width: 680px; margin: 0 auto 30px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; color: #22304a; }
+    .star .actions { justify-content: center; }
+    .star .note { margin-top: 18px; font-size: 14.5px; color: #33435f; }
+    .star .note a, .facts a { text-decoration: underline; text-underline-offset: 3px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1040px; margin: clamp(40px, 4.5vw, 68px) auto; text-align: left; list-style: none; color: #2c3b56; font-size: 16px; }
+    .facts strong { display: block; font-size: 19px; font-weight: 600; color: #0b1220; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .shots { position: relative; max-width: 1120px; margin-inline: auto; padding: 0 0 4% 9%; }
+    .shots img { box-shadow: 0 0 0 1px rgba(15, 40, 80, .1), 0 40px 80px -20px rgba(20, 50, 110, .5); }
+    .shots .desk { width: 100%; border-radius: 18px; }
+    .shots .phone { position: absolute; left: 0; bottom: 0; width: 22%; border-radius: 24px; }
+
+    /* ── Closing ── */
+    .close { width: min(1480px, 100% - 32px); margin: clamp(72px, 9vw, 140px) auto 0; padding: clamp(72px, 10vw, 160px) 24px; border-radius: 40px; background: #121317; color: #fff; text-align: center; }
+    .close h2 { font-size: clamp(38px, 6vw, 92px); letter-spacing: -0.035em; }
+    .close p { margin: 22px auto 32px; max-width: 520px; color: #b9bcc6; font-size: 19px; }
+    .close .actions { justify-content: center; }
+
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding: 40px 0 48px; font-size: 15px; color: var(--ink-2); }
+    footer .brand { color: var(--ink); }
+    footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    dialog { width: min(1100px, 100% - 32px); padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #000; }
+    dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(8px); }
+    dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    dialog form { display: flex; justify-content: flex-end; padding: 8px; background: #121317; }
+
+    /* Copy fades in as it arrives. Only with JavaScript, so nothing is ever left hidden. */
+    .js .in { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .9s var(--ease); }
+    .js .in.seen { opacity: 1; transform: none; }
+
+    @media (max-width: 820px) {
+      .nav .link, .nav .btn { display: none; }
+      .menu ul { right: 0; width: min(320px, 100vw - 48px); }
+      .star, .close { border-radius: 28px; }
+      .facts { grid-template-columns: 1fr; gap: 18px; }
+      .star .actions .btn, .open .actions .btn { width: 100%; max-width: 340px; }
+      .shots { padding: 0; }
+      .shots .desk { display: none; }
+      .shots .phone { position: static; width: min(270px, 74%); margin: 0 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #auraCanvas { display: none; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="auraCanvas" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/images/logo-mark.png" alt="" width="26" height="26" />Yashas Vaddi</a>
+      <details class="menu" id="menu">
+        <summary>Products</summary>
+        <ul>
+          <li><a href="#securevault">SecureVault AI<span>Private document vault, available now</span></a></li>
+        </ul>
+      </details>
+      <a class="link" href="/">Portfolio</a>
+      <a class="btn small" href="/#contact">Work with me</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="open">
+      <h1>Ideas, built.</h1>
+      <p>Software I design, build and ship, made to be used every day.</p>
+      <div class="actions">
+        <a class="btn" href="#securevault">Browse products</a>
+      </div>
+    </section>
+
+    <section class="star" id="securevault">
+      <span class="badge in">Available now</span>
+      <h2 class="in">SecureVault AI</h2>
+      <p class="lead in">Your documents, sealed before they leave. Encrypt them on your device, keep them in your own
+        Google Drive, and ask questions about them in plain words.</p>
+      <div class="actions in">
+        <a class="btn" href="https://github.com/Yashasvaddi/SECUREVAULT-AI/releases/latest">Download for Windows</a>
+        <a class="btn white"
+          href="https://github.com/Yashasvaddi/SECUREVAULT-AI/releases/download/android-preview/SecureVault-AI-android.apk">Android
+          preview</a>
+        <a class="btn white"
+          href="https://github.com/Yashasvaddi/SECUREVAULT-AI/releases/download/mac-preview/SecureVault-AI-mac.dmg">Mac
+          preview</a>
+        <button type="button" class="btn white" data-video="HE0YR-0Jp_A" data-title="SecureVault AI ad">Watch the ad</button>
+      </div>
+      <p class="note in">Free. It downloads its AI models the first time you use it.
+        <a href="https://securevaultai.yashasvaddi.me/">Learn more on its website</a></p>
+      <ul class="facts in">
+        <li><strong>Encrypted on your device</strong>Files are locked before they are uploaded. Google Drive only ever
+          holds the locked copy.</li>
+        <li><strong>The AI runs locally</strong>Questions are answered by a model on your own computer or phone, never by
+          a cloud AI.</li>
+        <li><strong>Open source</strong>The full code is on <a
+            href="https://github.com/Yashasvaddi/SECUREVAULT-AI">GitHub</a> under the MIT licence, so anyone can check how
+          it works.</li>
+      </ul>
+      <div class="shots">
+        <img class="desk" src="/images/products/securevault-desktop.webp" width="1800" height="1140"
+          alt="SecureVault AI on Windows showing a vault of encrypted documents" />
+        <img class="phone" src="/images/products/securevault-phone.webp" width="780" height="1688"
+          alt="SecureVault AI on Android answering a question about a rental agreement" />
+      </div>
+    </section>
+
+    <section class="close">
+      <h2 class="in">Have something to build?</h2>
+      <p class="in">I take software from the first idea to a release people can use.</p>
+      <div class="actions in">
+        <a class="btn white" href="/#contact">Work with me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="/">Yashas Vaddi</a>
+      <a href="/">Portfolio</a>
+      <a href="https://github.com/Yashasvaddi">GitHub</a>
+      <a href="https://www.linkedin.com/in/yashasvaddi/">LinkedIn</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </footer>
+
+  <dialog id="video" aria-label="Video">
+    <form method="dialog"><button class="btn small white">Close</button></form>
+    <iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </dialog>
+
+  <script src="/js/particle-field.js"></script>
+  <script>
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('js');
+
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.in').forEach((el) => seen.observe(el));
+
+    const dialog = document.getElementById('video'), player = dialog.querySelector('iframe');
+    document.querySelectorAll('[data-video]').forEach((b) => b.addEventListener('click', () => {
+      player.title = b.dataset.title;
+      player.src = `https://www.youtube.com/embed/${b.dataset.video}?autoplay=1`;
+      dialog.showModal();
+    }));
+    dialog.addEventListener('close', () => { player.removeAttribute('src'); });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    const menu = document.getElementById('menu');
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target) || e.target.closest('#menu li a')) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+
+    initParticleField();
+  </script>
+</body>
+
+</html>

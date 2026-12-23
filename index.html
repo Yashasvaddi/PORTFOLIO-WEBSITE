@@ -8,7 +8,7 @@
   <!-- ── Primary SEO ───────────────────────────────────────────────────── -->
   <title>Yashas Vaddi - AI/ML Engineer | LLMs, RAG &amp; Agentic AI</title>
   <meta name="description"
-    content="Yashas Vaddi is an AI/ML engineer building production LLM, RAG and multi-agent systems. Former Agentic AI Intern at Eka.Care, 8x hackathon winner, 2x published researcher, CGPA 9.02 at TSEC Mumbai." />
+    content="Yashas Vaddi is an AI/ML engineer building production LLM, RAG and multi-agent systems, and the creator of SecureVault AI. Former Agentic AI Intern at Eka.Care, 8x hackathon winner, 2x published researcher, CGPA 9.02 at TSEC Mumbai." />
   <meta name="author" content="Yashas Vaddi" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow" />
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Yashas Vaddi" />
   <meta property="og:title" content="Yashas Vaddi - AI/ML Engineer | LLMs, RAG &amp; Agentic AI" />
   <meta property="og:description"
-    content="Production LLM, RAG and multi-agent systems. Former Agentic AI Intern at Eka.Care. 8x hackathon winner, 2x published researcher." />
+    content="Creator of SecureVault AI. Production LLM, RAG and multi-agent systems. Former Agentic AI Intern at Eka.Care. 8x hackathon winner, 2x published researcher." />
   <meta property="og:url" content="https://yashasvaddi.me/" />
   <meta property="og:image" content="https://yashasvaddi.me/images/logo.png" />
   <meta property="og:image:width" content="1254" />
@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Yashas Vaddi - AI/ML Engineer | LLMs, RAG &amp; Agentic AI" />
   <meta name="twitter:description"
-    content="Production LLM, RAG and multi-agent systems. Former Agentic AI Intern at Eka.Care. 8x hackathon winner, 2x published researcher." />
+    content="Creator of SecureVault AI. Production LLM, RAG and multi-agent systems. Former Agentic AI Intern at Eka.Care. 8x hackathon winner, 2x published researcher." />
   <meta name="twitter:image" content="https://yashasvaddi.me/images/logo.png" />
 
   <!-- ── Icons / PWA ───────────────────────────────────────────────────── -->
@@ -3281,6 +3281,55 @@
       border-radius: 24px !important;
     }
 
+    /* Cards that stand off the page: a firmer edge, a tight contact shadow and a deeper cool shadow offset
+       downwards, so white cards read as objects on the white page and its particle field. */
+    :root {
+      --card-edge: rgba(15, 23, 42, 0.17);
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.10), 0 8px 16px -6px rgba(15, 23, 42, 0.12), 0 30px 52px -20px rgba(30, 58, 138, 0.42);
+      --card-shadow-up: 0 1px 2px rgba(15, 23, 42, 0.10), 0 14px 26px -8px rgba(15, 23, 42, 0.16), 0 44px 70px -24px rgba(30, 58, 138, 0.52);
+    }
+
+    .panel,
+    .panel:hover,
+    .timeline-entry .exp-card.panel {
+      border-color: var(--card-edge);
+      box-shadow: var(--card-shadow);
+    }
+
+    .project-card:hover,
+    .skill-card:hover,
+    .contact-item:hover,
+    .credential-item:hover,
+    .award-list:hover,
+    .timeline-entry .exp-card.panel:hover {
+      border-color: rgba(10, 132, 255, 0.38);
+      box-shadow: var(--card-shadow-up);
+    }
+
+    .skill-card,
+    .credential-item {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .skill-card:hover,
+    .credential-item:hover {
+      transform: translateY(-4px);
+    }
+
+    /* About: solid dark tiles that sit up off the black panel */
+    .about .stat-card {
+      background: linear-gradient(180deg, #1e1e23, #131316) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.7), 0 26px 50px -14px rgba(0, 0, 0, 0.95) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skill-card:hover,
+      .credential-item:hover {
+        transform: none;
+      }
+    }
+
     .about .stat-card .label-embossed {
       font-size: 14px;
       letter-spacing: 0.1em;
@@ -3308,6 +3357,311 @@
 
     .word-reveal .w.lit {
       opacity: 1;
+    }
+
+    /* SecureVault AI. A lock and key drawn in dots open, then the lock's dots stream into the product's shield
+       logo as the card rises (see the script). The stage uses the portfolio's own neutrals; the product's lavender,
+       powder blue and peach live only in the glow behind its live demo. */
+    .securevault {
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      padding-bottom: 40px;
+    }
+
+    .sv-shell {
+      width: 100%;
+    }
+
+    .sv-tagline {
+      max-width: 640px;
+      margin: 0 0 24px;
+      font-size: var(--text-lg);
+      line-height: 1.5;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .sv-stage {
+      --sv-ink: #1d1d1f;
+      --sv-body: #3a4250;
+      --sv-muted: #5b6472;
+      --sv-ease: cubic-bezier(.2, .8, .2, 1);
+      position: relative;
+      isolation: isolate;
+      min-height: min(640px, 80vh);
+      display: flex;
+      align-items: center;
+      padding: clamp(20px, 4vw, 56px);
+      border-radius: 28px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #fff;
+      box-shadow: 0 30px 80px -30px rgba(20, 40, 80, 0.18), 0 8px 30px rgba(0, 0, 0, 0.04);
+      color: var(--sv-ink);
+      overflow: hidden;
+    }
+
+    .sv-dots {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* where the lock's centre is drawn: the intro starts when this reaches the middle of the screen */
+    .sv-mark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .sv-replay {
+      position: absolute;
+      z-index: 3;
+      top: 14px;
+      right: 16px;
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sv-muted);
+      cursor: pointer;
+    }
+
+    .sv-replay:hover {
+      color: var(--sv-ink);
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .sv-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+      transition: opacity .8s ease, transform 1s var(--sv-ease);
+    }
+
+    /* hidden only once the script has armed the intro, so the card still shows if the script never runs */
+    .sv-stage.armed:not(.done) .sv-card {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+
+    .sv-name {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4.3vw, 66px);
+      line-height: 1;
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      color: var(--sv-ink);
+    }
+
+    .sv-name svg {
+      width: 0.82em;
+      height: 0.82em;
+      flex: none;
+    }
+
+    .sv-stage.landed .sv-name svg {
+      animation: svLand .7s var(--sv-ease);
+    }
+
+    @keyframes svLand {
+      0% {
+        transform: scale(1.35);
+        filter: drop-shadow(0 0 14px rgba(63, 111, 179, 0.7));
+      }
+
+      100% {
+        transform: none;
+        filter: none;
+      }
+    }
+
+    .sv-meta {
+      margin: 0 0 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sv-muted);
+    }
+
+    .sv-lead {
+      max-width: 54ch;
+      margin: 0 0 14px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--sv-body);
+    }
+
+    .sv-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 30px;
+    }
+
+    .sv-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 8px;
+    }
+
+    .sv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .2s var(--sv-ease), background .2s, box-shadow .2s;
+    }
+
+    .sv-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .sv-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* the one primary: the film. Dark enough stops for white text (4.9:1 at the lightest). */
+    .sv-ad {
+      border: 0;
+      color: #fff;
+      background: linear-gradient(100deg, #2f5a9c, #4a6fb0 50%, #a9503a);
+      box-shadow: 0 12px 26px -14px rgba(47, 90, 156, 0.9);
+    }
+
+    .sv-stage.done .sv-ad {
+      animation: svPulse 1.6s ease-out .9s 3;
+    }
+
+    @keyframes svPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(74, 111, 176, 0.55), 0 12px 26px -14px rgba(47, 90, 156, 0.9);
+      }
+
+      100% {
+        box-shadow: 0 0 0 14px rgba(74, 111, 176, 0), 0 12px 26px -14px rgba(47, 90, 156, 0.9);
+      }
+    }
+
+    .sv-btn.glass {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: var(--sv-ink);
+    }
+
+    .sv-btn.glass:hover {
+      border-color: rgba(0, 0, 0, 0.22);
+    }
+
+    .sv-ext {
+      fill: none !important;
+    }
+
+    .sv-meta a {
+      color: var(--sv-ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 0, 0, 0.25);
+      text-underline-offset: 3px;
+    }
+
+    .sv-meta a:hover {
+      text-decoration-color: currentColor;
+    }
+
+    .sv-card :focus-visible,
+    .sv-replay:focus-visible {
+      outline: 2px solid #2f5a9c;
+      outline-offset: 3px;
+    }
+
+    .sv-demo-wrap {
+      position: relative;
+      margin: 0;
+    }
+
+    /* the product's own colours, as the screen's glow */
+    .sv-demo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -6% -8% 2%;
+      z-index: -1;
+      border-radius: 48px;
+      background:
+        radial-gradient(55% 60% at 15% 25%, rgba(120, 170, 240, 0.95), transparent 70%),
+        radial-gradient(50% 55% at 90% 85%, rgba(245, 170, 140, 0.95), transparent 70%),
+        radial-gradient(60% 60% at 55% 45%, rgba(210, 205, 248, 0.95), transparent 75%);
+      filter: blur(44px);
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 1.2s ease .3s, transform 1.4s var(--sv-ease) .3s;
+    }
+
+    /* the screen lights up as the card arrives */
+    .sv-stage.done .sv-demo-wrap::before,
+    .sv-stage:not(.armed) .sv-demo-wrap::before {
+      opacity: 1;
+      transform: none;
+    }
+
+    .sv-demo {
+      display: block;
+      width: 100%;
+      height: 466px;
+      box-shadow: 0 30px 60px -28px rgba(30, 50, 110, 0.45);
+      border: 0;
+      border-radius: 22px;
+      background: transparent;
+    }
+
+    .sv-demo-wrap figcaption {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--sv-muted);
+    }
+
+    @media (max-width: 940px) {
+      .sv-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .sv-card {
+        transition: none;
+      }
+
+      .sv-stage.done .sv-ad,
+      .sv-stage.landed .sv-name svg {
+        animation: none;
+      }
     }
 
     /* Large displays: nothing above 1180px existed, so content stretched edge
@@ -3382,6 +3736,7 @@
     </a>
     <div class="nav-links">
       <a href="#about">About</a>
+      <a href="/products/">Products</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
       <a href="#projects">Projects</a>
@@ -3398,6 +3753,7 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about">About</a>
+    <a href="/products/">Products</a>
     <a href="#experience">Experience</a>
     <a href="#awards">Awards</a>
     <a href="#projects">Projects</a>
@@ -3408,6 +3764,7 @@
   <div class="side-dots" id="sideDots">
     <a href="#hero" class="side-dot is-active" data-section="hero"><span class="side-dot-label">Hero</span></a>
     <a href="#about" class="side-dot" data-section="about"><span class="side-dot-label">About</span></a>
+    <a href="#securevault" class="side-dot" data-section="securevault"><span class="side-dot-label">SecureVault AI</span></a>
     <a href="#experience" class="side-dot" data-section="experience"><span class="side-dot-label">Experience</span></a>
     <a href="#awards" class="side-dot" data-section="awards"><span class="side-dot-label">Awards</span></a>
     <a href="#projects" class="side-dot" data-section="projects"><span class="side-dot-label">Projects</span></a>
@@ -3509,6 +3866,45 @@
               <span class="tag">Invited AI/ML Speaker</span>
               <span class="tag">IET India Scholar</span>
               <span class="tag">TSEC Mumbai</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="securevault" id="securevault">
+        <div class="sv-shell">
+          <div class="section-eyebrow label-embossed reveal" data-delay="0">Product</div>
+          <h2 class="section-title reveal" data-delay="1">Open-source product.</h2>
+          <p class="sv-tagline reveal" data-delay="2">Your documents stay locked until you hold the key. Even the AI that
+            reads them lives on your device.</p>
+          <div class="sv-stage" id="svStage">
+            <canvas class="sv-dots" aria-hidden="true"></canvas>
+            <span class="sv-mark" aria-hidden="true"></span>
+            <button type="button" class="sv-replay" hidden>Replay animation</button>
+            <div class="sv-card">
+              <div class="sv-copy">
+                <h3 class="sv-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3Z" fill="#1d1d1f"/><path d="M9.5 11V9.5a2.5 2.5 0 0 1 5 0V11" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="8.5" y="11" width="7" height="5.5" rx="1.4" fill="#fff"/></svg>SecureVault AI</h3>
+                <p class="sv-meta">Free · <a href="https://github.com/Yashasvaddi/SECUREVAULT-AI" target="_blank" rel="noopener noreferrer">Open source on GitHub</a> (MIT licence) · Windows, Mac and Android</p>
+                <p class="sv-lead">It encrypts your documents and photos on your own device, keeps them in your own
+                  Google Drive, and answers questions about them with an AI that runs on your device. It has no server
+                  of its own, so your files never pass through anyone else.</p>
+                <div class="tags sv-stack" aria-label="Built with">
+                  <span class="tag">Rust</span>
+                  <span class="tag">Tauri 2</span>
+                  <span class="tag">AES-256-GCM</span>
+                  <span class="tag">llama.cpp</span>
+                  <span class="tag">My own app</span>
+                </div>
+                <div class="sv-cta">
+                  <button type="button" class="sv-btn sv-ad btn-project-demo" data-video-id="HE0YR-0Jp_A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>Understand in 60 secs</button>
+                  <a class="sv-btn glass" href="https://securevaultai.yashasvaddi.me/" target="_blank" rel="noopener noreferrer">Visit website<svg class="sv-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                </div>
+              </div>
+              <figure class="sv-demo-wrap">
+                <iframe class="sv-demo" data-src="products/sv-demo.html" title="Live demo of SecureVault AI with sample data"
+                  loading="lazy"></iframe>
+                <figcaption>Live demo with sample data. Click inside it to try it yourself.</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -3898,8 +4294,7 @@
             <div class="project-actions">
               <a href="https://github.com/Yashasvaddi/comeback_hacks" target="_blank" rel="noopener noreferrer"
                 class="btn-secondary">GitHub →</a>
-              <a href="https://youtu.be/D_ektyxiDPM" target="_blank" rel="noopener noreferrer"
-                class="btn-primary">Watch demo →</a>
+              <button type="button" class="btn-primary btn-project-demo" data-video-id="D_ektyxiDPM">Demo →</button>
             </div>
           </article>
           <article class="project-card panel reveal" data-delay="4">
@@ -4119,6 +4514,7 @@
     </div>
   </div>
 
+  <script src="js/particle-field.js"></script>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const body = document.body;
@@ -4177,8 +4573,9 @@
       "good evening": "Good evening! I'm here to help with portfolio info or quick career details.",
       "thank you": "You're welcome! If you'd like, ask another question or browse the site.",
       "thanks": "You're welcome! Feel free to ask another question or explore the sections.",
-      "what are you currently working on": "I'm in my final year of B.E. Computer Engineering at TSEC (graduating May 2027). Most recently I interned at Eka.Care in Bangalore (Jun-Aug 2026), where I shipped 3 agentic LLM workflows with tool calling - appointment scheduling, triage and clinical routing - wrote MCP tool specs for internal services, and built prompt-evaluation and regression-testing tooling.",
-      "what's your strongest project": "Probably DOC.AI. It's a RAG system over PDF, DOCX and TXT with source-referenced answers, multi-document comparison, section-wise summaries, conversation memory, and a voice interface via AssemblyAI. It won 1st place at Need for Code 4.0. CORTEX is a close second - a knowledge graph plus multi-source RAG on local LLMs that flags contradictions across sources; it won 1st place at CodeAstra 2.0.",
+      "what are you currently working on": "SecureVault AI, my own app for Windows, Mac and Android - a private vault for your documents with an AI that runs on your device. I'm also in my final year of B.E. Computer Engineering at TSEC (graduating May 2027). Most recently I interned at Eka.Care in Bangalore (Jun-Aug 2026), where I shipped 3 agentic LLM workflows with tool calling - appointment scheduling, triage and clinical routing - wrote MCP tool specs for internal services, and built prompt-evaluation and regression-testing tooling.",
+      "what is securevault ai": "SecureVault AI is my own product, free for Windows, Mac and Android. It encrypts your documents on your device, keeps them in your own Google Drive, and answers questions about them with an AI that runs locally. It's open source, and you can get it at securevaultai.yashasvaddi.me.",
+      "what's your strongest project": "SecureVault AI, the app I built and released for Windows, Mac and Android: it encrypts your documents on your device, and a local AI answers questions about them. Among my hackathon projects, it's DOC.AI. It's a RAG system over PDF, DOCX and TXT with source-referenced answers, multi-document comparison, section-wise summaries, conversation memory, and a voice interface via AssemblyAI. It won 1st place at Need for Code 4.0. CORTEX is a close second - a knowledge graph plus multi-source RAG on local LLMs that flags contradictions across sources; it won 1st place at CodeAstra 2.0.",
       "what tech stack do you know best": "Python, FastAPI, Docker, and GCP are where I'm most production-ready. On the AI side - RAG pipelines, LLM orchestration, and NLP (PyTorch, DistilRoBERTa, LangChain). I've deployed real services on GCP Compute Engine, not just Colab notebooks.",
       "are you open to full-time roles": "I'm finishing my B.E. (graduating May 2027). I'm open to conversations about roles starting mid-2027 or strong internship opportunities right now. Reach me at yashas.vaddi12@gmail.com.",
       "tell me about your research": "I've published two papers - one in JETIR (2024) on AI in smart education environments, and one in IJTE on a low-cost multimodal AI system for touch-free interaction using gestures and voice/chat AI. Both are peer-reviewed.",
@@ -4200,6 +4597,7 @@
     };
 
     const suggestionPool = [
+      'What is SecureVault AI?',
       'What are you currently working on?',
       "What's your strongest project?",
       'What tech stack do you know best?',
@@ -4272,6 +4670,7 @@
     // Topic intents, checked in order. Matching is on whole words, so "which"
     // no longer trips the "hi" greeting and "machine" no longer matches it either.
     const botIntents = [
+      { key: 'what is securevault ai', words: ['securevault', 'securevaultai', 'vault', 'product', 'products', 'app'] },
       { key: "what's your cgpa", words: ['cgpa', 'gpa', 'grades', 'marks', 'sgpa'] },
       { key: 'tell me about your research', words: ['research', 'paper', 'papers', 'publication', 'publications', 'published', 'jetir', 'ijte'] },
       { key: 'tell me about your awards', words: ['award', 'awards', 'hackathon', 'hackathons', 'win', 'wins', 'won', 'podium', 'podiums', 'iet', 'scholarship'] },
@@ -5032,6 +5431,7 @@
     const tourDescriptions = {
       hero: 'Welcome - this is the landing section. Name, role, and quick actions live here.',
       about: 'A quick snapshot: stats up top, then a short bio on what I build and why.',
+      securevault: 'My open-source product: an encrypted document vault with a private AI. The demo is live, so try it.',
       experience: 'Where I\'ve actually shipped - roles, dates, and what each one involved.',
       awards: 'Every podium and award, each with a link to its certificate.',
       'hackathon-wins': 'The same wins in photos - moments from each podium.',
@@ -5149,6 +5549,7 @@
 
       const heroEl = document.getElementById('hero');
       const aboutEl = document.getElementById('about');
+      const securevaultEl = document.getElementById('securevault');
       const experienceEl = document.getElementById('experience');
       const awardsEl = document.getElementById('awards');
       const hackathonWinsEl = document.getElementById('hackathon-wins');
@@ -5171,6 +5572,14 @@
         scrollContainerTo(aboutEl.offsetTop);
         setActiveSection('about');
         showTourCard('about');
+      }, elapsed);
+      elapsed += 5000;
+
+      // SecureVault AI - 5s (the lock opens, then the demo)
+      tourSetTimeout(() => {
+        scrollContainerTo(securevaultEl.offsetTop);
+        setActiveSection('securevault');
+        showTourCard('securevault');
       }, elapsed);
       elapsed += 5000;
 
@@ -6321,393 +6730,6 @@
         updateAwardsBorders();
       }, { passive: true });
     }
-    // ── Particle field ────────────────────────────────────────────────────
-    // A 2D-canvas port of the particle field on antigravity.google. The
-    // original is a Three.js GPGPU sim (positions ping-ponged through a
-    // 256x256 float render target); the maths below is a direct transcription
-    // of its two shaders, so the motion reads the same without pulling a
-    // ~600KB WebGL dependency back onto the page.
-    //
-    // The shape of the effect:
-    //   · points are blue-noise scattered (Poisson disc), never a grid;
-    //   · a ring of radius ~0.175 pulses around a heavily-lagged cursor;
-    //   · points inside the ring band swell and get pushed outward;
-    //   · each point draws as a 2.5:1 capsule rotated to FACE the ring -
-    //     that radial orientation is what makes it read as a shockwave
-    //     rather than as drifting confetti;
-    //   · slow simplex noise drives both an organic scale field (so dashes
-    //     also appear well away from the ring) and the colour ramp.
-    //
-    // Units are the original's local space; SCALE converts to CSS pixels.
-    // Tuning constants are named after the uniforms they came from.
-    const FIELD = {
-      RING_W1: 0.107,   // uRingWidth
-      RING_W2: 0.05,    // uRingWidth2
-      RING_DISP: 0.15,  // uRingDisplacement
-      // Everything below is tuned to match the reference field measured off
-      // antigravity.google directly (canvas extracted, ink density / blob
-      // count / mean dash length / mean colour compared), rather than by eye.
-      SPACING: 0.0132,  // Poisson minDistance
-      FOLLOW: 0.02,     // ring lerp toward cursor - theirs trails lazily
-      TIME: 1.0,        // multiplier on the shaders' internal clock
-      SIZE: 1.72,       // dash length coefficient
-      // Their light-theme palette, exactly: Google blue, red, yellow.
-      C1: [44, 100, 237],   // #2c64ed
-      C2: [248, 66, 66],    // #f84242
-      C3: [255, 207, 3],    // #ffcf03
-    };
-
-    // Compact 3D simplex noise (Gustavson). Needed because the whole look
-    // depends on several octaves of snoise per particle per frame.
-    const snoise = (() => {
-      const grad = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],
-                    [0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
-      const p = new Uint8Array(256);
-      let seed = 1337;
-      for (let i = 0; i < 256; i++) p[i] = i;
-      for (let i = 255; i > 0; i--) {           // deterministic shuffle
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        const j = seed % (i + 1);
-        const t = p[i]; p[i] = p[j]; p[j] = t;
-      }
-      const perm = new Uint8Array(512);
-      const permMod12 = new Uint8Array(512);
-      for (let i = 0; i < 512; i++) { perm[i] = p[i & 255]; permMod12[i] = perm[i] % 12; }
-
-      const F3 = 1 / 3, G3 = 1 / 6;
-      return function (xin, yin, zin) {
-        const s = (xin + yin + zin) * F3;
-        const i = Math.floor(xin + s), j = Math.floor(yin + s), k = Math.floor(zin + s);
-        const t = (i + j + k) * G3;
-        const x0 = xin - (i - t), y0 = yin - (j - t), z0 = zin - (k - t);
-        let i1, j1, k1, i2, j2, k2;
-        if (x0 >= y0) {
-          if (y0 >= z0)      { i1=1;j1=0;k1=0; i2=1;j2=1;k2=0; }
-          else if (x0 >= z0) { i1=1;j1=0;k1=0; i2=1;j2=0;k2=1; }
-          else               { i1=0;j1=0;k1=1; i2=1;j2=0;k2=1; }
-        } else {
-          if (y0 < z0)       { i1=0;j1=0;k1=1; i2=0;j2=1;k2=1; }
-          else if (x0 < z0)  { i1=0;j1=1;k1=0; i2=0;j2=1;k2=1; }
-          else               { i1=0;j1=1;k1=0; i2=1;j2=1;k2=0; }
-        }
-        const x1=x0-i1+G3, y1=y0-j1+G3, z1=z0-k1+G3;
-        const x2=x0-i2+2*G3, y2=y0-j2+2*G3, z2=z0-k2+2*G3;
-        const x3=x0-1+3*G3, y3=y0-1+3*G3, z3=z0-1+3*G3;
-        const ii=i&255, jj=j&255, kk=k&255;
-        let n = 0;
-        let t0 = 0.6 - x0*x0 - y0*y0 - z0*z0;
-        if (t0 > 0) { const g = grad[permMod12[ii+perm[jj+perm[kk]]]]; t0*=t0; n += t0*t0*(g[0]*x0+g[1]*y0+g[2]*z0); }
-        let t1 = 0.6 - x1*x1 - y1*y1 - z1*z1;
-        if (t1 > 0) { const g = grad[permMod12[ii+i1+perm[jj+j1+perm[kk+k1]]]]; t1*=t1; n += t1*t1*(g[0]*x1+g[1]*y1+g[2]*z1); }
-        let t2 = 0.6 - x2*x2 - y2*y2 - z2*z2;
-        if (t2 > 0) { const g = grad[permMod12[ii+i2+perm[jj+j2+perm[kk+k2]]]]; t2*=t2; n += t2*t2*(g[0]*x2+g[1]*y2+g[2]*z2); }
-        let t3 = 0.6 - x3*x3 - y3*y3 - z3*z3;
-        if (t3 > 0) { const g = grad[permMod12[ii+1+perm[jj+1+perm[kk+1]]]]; t3*=t3; n += t3*t3*(g[0]*x3+g[1]*y3+g[2]*z3); }
-        return 32 * n;
-      };
-    })();
-
-    function smoothstep(edge0, edge1, x) {
-      const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-      return t * t * (3 - 2 * t);
-    }
-
-    // Bridson Poisson-disc sampling - blue noise, so the field never shows
-    // the diagonal banding a jittered grid would.
-    function poissonDisc(width, height, minDist, k) {
-      const cell = minDist / Math.SQRT2;
-      const cols = Math.ceil(width / cell), rows = Math.ceil(height / cell);
-      const grid = new Int32Array(cols * rows).fill(-1);
-      const pts = [], active = [];
-      function add(x, y) {
-        const idx = pts.length / 2;
-        pts.push(x, y); active.push(idx);
-        grid[Math.floor(y / cell) * cols + Math.floor(x / cell)] = idx;
-      }
-      function ok(x, y) {
-        if (x < 0 || y < 0 || x >= width || y >= height) return false;
-        const cx = Math.floor(x / cell), cy = Math.floor(y / cell);
-        for (let yy = Math.max(0, cy - 2); yy <= Math.min(rows - 1, cy + 2); yy++) {
-          for (let xx = Math.max(0, cx - 2); xx <= Math.min(cols - 1, cx + 2); xx++) {
-            const id = grid[yy * cols + xx];
-            if (id === -1) continue;
-            const dx = pts[id * 2] - x, dy = pts[id * 2 + 1] - y;
-            if (dx * dx + dy * dy < minDist * minDist) return false;
-          }
-        }
-        return true;
-      }
-      add(Math.random() * width, Math.random() * height);
-      while (active.length) {
-        const ai = (Math.random() * active.length) | 0;
-        const id = active[ai];
-        const px = pts[id * 2], py = pts[id * 2 + 1];
-        let placed = false;
-        for (let i = 0; i < k; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const rad = minDist * (1 + Math.random());
-          const nx = px + Math.cos(ang) * rad, ny = py + Math.sin(ang) * rad;
-          if (ok(nx, ny)) { add(nx, ny); placed = true; break; }
-        }
-        if (!placed) active.splice(ai, 1);
-      }
-      return pts;
-    }
-
-    function initParticleField() {
-      const canvas = document.getElementById('auraCanvas');
-      if (!canvas || reduceMotion) return;
-      const ctx = canvas.getContext('2d', { alpha: true });
-      if (!ctx) return;
-
-      const coarse = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      let W = 0, H = 0, dpr = 1, SCALE = 1;
-      let parts = null, n = 0;
-
-      // Per-particle persistent state, kept in flat typed arrays - this is
-      // the CPU stand-in for their position render target.
-      let refX, refY, stX, stY, stScale, stVel, seedA;
-
-      function build() {
-        const rect = canvas.getBoundingClientRect();
-        W = Math.max(1, rect.width); H = Math.max(1, rect.height);
-        // Cap DPR against a pixel budget: this is a decorative full-screen
-        // layer, and painting it at 3x on a phone - or 2x on a 1440p monitor,
-        // which is a 3840x2160 clear every frame - is the fastest way to lose
-        // the frame budget.
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const BUDGET = 2_600_000;
-        if (W * H * dpr * dpr > BUDGET) {
-          dpr = Math.max(1, Math.sqrt(BUDGET / (W * H)));
-        }
-        canvas.width = Math.round(W * dpr);
-        canvas.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        // Their camera maths works out to this many CSS px per local unit.
-        SCALE = H * 2.216;
-
-        // Generate over a margin so displaced points never pop in at the edges.
-        const marginU = 0.06;
-        const wU = W / SCALE + marginU * 2, hU = H / SCALE + marginU * 2;
-        const spacing = coarse ? FIELD.SPACING * 1.5 : FIELD.SPACING;
-        const raw = poissonDisc(wU, hU, spacing, 12);
-
-        n = raw.length / 2;
-        refX = new Float32Array(n); refY = new Float32Array(n);
-        stX = new Float32Array(n); stY = new Float32Array(n);
-        stScale = new Float32Array(n); stVel = new Float32Array(n);
-        seedA = new Float32Array(n);
-        for (let i = 0; i < n; i++) {
-          const x = raw[i * 2] - marginU - (W / SCALE) / 2;
-          const y = raw[i * 2 + 1] - marginU - (H / SCALE) / 2;
-          refX[i] = x; refY[i] = y;
-          stX[i] = x; stY[i] = y;
-          seedA[i] = Math.random();
-        }
-      }
-
-      // Ring position: lerps toward the cursor when the pointer is on the
-      // page, otherwise drifts on its own slow noise path - same fallback the
-      // original uses so the field is never frozen.
-      let ringX = 0, ringY = 0, curX = 0, curY = 0;
-      let hasPointer = false;
-      let pointerX = 0, pointerY = 0;
-      let t0 = performance.now();
-      let live = false;
-      let muted = false;
-      let muteTimer = 0;
-
-      function frame(now) {
-        const time = (now - t0) / 1000;
-        const rt = time * FIELD.TIME;
-
-        const driftX = snoise(rt * 0.33, 94.234, 0) * 0.2;
-        const driftY = snoise(rt * 0.375, 21.028, 0) * 0.1;
-        if (hasPointer) {
-          curX = ((pointerX / W) - 0.5) * (W / SCALE) * 1.75 + driftX * 0.1;
-          curY = -((pointerY / H) - 0.5) * (H / SCALE) * 1.75 + driftY * 0.1;
-        } else {
-          curX = driftX; curY = driftY;
-        }
-        ringX += (curX - ringX) * FIELD.FOLLOW;
-        ringY += (curY - ringY) * FIELD.FOLLOW;
-
-        const R = 0.175 + Math.sin(rt) * 0.03 + Math.cos(rt * 3) * 0.02;
-        const st = rt * 0.5;   // the shaders' `time`
-        const W1 = FIELD.RING_W1, W2 = FIELD.RING_W2;
-        const RING_REACH = R + Math.max(W1, W2) + 0.02;
-
-        ctx.clearRect(0, 0, W, H);
-
-        const cx = W / 2, cy = H / 2;
-        const sizeK = FIELD.SIZE * (W / 2000);
-        const SUBPIXEL = 1.05;  // below this length a dash is mostly coverage-faded
-
-        for (let i = 0; i < n; i++) {
-          const rx = refX[i], ry = refY[i];
-
-          const ddx = rx - ringX, ddy = ry - ringY;
-          const dist = Math.sqrt(ddx * ddx + ddy * ddy);
-
-          // Outside the ring's reach t1, t2 and t3 are all provably zero, so
-          // the two noise lookups feeding them can be skipped outright. The
-          // 0.02 guard covers the noise0 jitter, which only displaces by
-          // 0.005. Only the ambient nS term survives out here, which takes
-          // the common case from three noise evaluations down to one.
-          let t1 = 0, t2 = 0, t3 = 0, tt = 0;
-          if (dist < RING_REACH) {
-            const noise0 = snoise(rx * 0.2 + 18.4924, ry * 0.2 + 72.9744, st * 0.5);
-            const ex = rx + noise0 * 0.005 - ringX, ey = ry + noise0 * 0.005 - ringY;
-            const dist1 = Math.sqrt(ex * ex + ey * ey);
-
-            t1 = smoothstep(R - W1 * 2, R, dist) - smoothstep(R, R + W1, dist1);
-            t2 = smoothstep(R - W2 * 2, R, dist) - smoothstep(R, R + W2, dist1);
-            t3 = smoothstep(R + W2, R, dist);
-
-            t1 = t1 * t1;
-            t2 = t2 * t2 * t2;
-
-            tt = t1 + t2 * 3 + t3 * 0.4;
-            if (t3 > 0) {
-              tt += snoise(rx * 30 + 11.4924, ry * 30 + 12.9744, st * 0.5) * t3 * 0.5;
-            }
-          }
-          const nS = snoise(rx * 2 + 18.4924, ry * 2 + 72.9744, st * 0.5);
-          const b = (nS + 1.5) * 0.5;
-          tt += b * b * 0.6;
-
-          // Scale eases toward the target, which is what makes dashes fade
-          // in and out instead of blinking.
-          let scale = stScale[i];
-          scale += (tt - scale) * 0.2;
-          stScale[i] = scale;
-
-          let vel = stVel[i] * 0.5 + scale * 0.25;
-          stVel[i] = vel;
-
-          const alpha = smoothstep(0.1, 0.2, scale);
-          if (alpha < 0.01) continue;   // discarded in the shader too
-
-          const noise1 = snoise(rx * 4 + 88.494, ry * 4 + 32.4397, st * 0.35);
-          const noise2 = snoise(rx * 4 + 50.904, ry * 4 + 120.947, st * 0.35);
-          const noise3 = snoise(rx * 20 + 18.4924, ry * 20 + 72.9744, st * 0.5);
-          const noise4 = snoise(rx * 20 + 50.904, ry * 20 + 120.947, st * 0.5);
-
-          const clampD = Math.min(1, Math.max(0, dist));
-          const dispX = noise1 * 0.03 + noise3 * 0.005 + Math.sin(rx * 20 + st * 4) * 0.02 * clampD;
-          const dispY = noise2 * 0.03 + noise4 * 0.005 + Math.cos(ry * 20 + st * 3) * 0.02 * clampD;
-
-          const push = Math.pow(Math.max(0, t2), 0.75) * FIELD.RING_DISP;
-          const pxs = stX[i] * 0.8 - (ringX - (rx + dispX)) * push;
-          const pys = stY[i] * 0.8 - (ringY - (ry + dispY)) * push;
-
-          const fx = rx + dispX + pxs * 0.25;
-          const fy = ry + dispY + pys * 0.25;
-          stX[i] = fx; stY[i] = fy;
-
-          // Colour: 3-stop ramp driven by a slow noise field, pivot at 0.8.
-          let nc = (snoise(fx * 2 + 74.664, fy * 2 + 91.556, st) + 1) * 0.5;
-          const prog = smoothstep(0, 0.75, nc * nc);
-          let c0, c1b, m;
-          if (prog < 0.8) { c0 = FIELD.C1; c1b = FIELD.C2; m = prog / 0.8; }
-          else { c0 = FIELD.C2; c1b = FIELD.C3; m = (prog - 0.8) / 0.2; }
-          const vk = Math.min(1, Math.max(0, vel));   // light theme dims by velocity
-          const r = ((c0[0] + (c1b[0] - c0[0]) * m) * vk) | 0;
-          const g = ((c0[1] + (c1b[1] - c0[1]) * m) * vk) | 0;
-          const bl = ((c0[2] + (c1b[2] - c0[2]) * m) * vk) | 0;
-
-          // Dashes face the ring, jittered by noise - the signature detail.
-          const ang = Math.atan2(fy - ringY, fx - ringX);
-          const noiseAngle = snoise(fx * 10 + 18.4924, fy * 10 + 72.9744, st * 1.7);
-          const rot = -(ang + noiseAngle * 0.5);
-
-          // In the original, quiet particles vanish because gl_PointSize
-          // falls below a pixel - coverage, not opacity, does the fading.
-          // Canvas has no sub-pixel rasterisation, so fold that lost coverage
-          // into alpha instead; without this the calm areas end up ~10x too
-          // busy and the field reads as confetti rather than a shockwave.
-          // Their rounded box is 1.0 x 0.4 of the point quad with a near-binary
-          // edge (smoothstep(.1, 0., sd)). Canvas antialiasing is much softer:
-          // at 0.4 ratio a ~3px dash is *all* edge pixels, which washes the
-          // colour out to roughly half opacity. Drawing it chunkier restores
-          // the reference's solidity; SIZE/SPACING below compensate for the
-          // extra ink so the measured density still matches.
-          const len = scale * sizeK;
-          const thick = len * 0.52;
-          let a = alpha;
-          if (len < SUBPIXEL) { const k = len / SUBPIXEL; a *= k * k; }
-          if (a < 0.012) continue;
-
-          const sx = cx + fx * SCALE;
-          const sy = cy - fy * SCALE;     // GL y-up -> canvas y-down
-
-          ctx.save();
-          ctx.translate(sx, sy);
-          ctx.rotate(rot);
-          ctx.globalAlpha = a;
-          ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + bl + ')';
-          ctx.beginPath();
-          const dl = Math.max(len, 0.55), dt = Math.max(thick, 0.45);
-          const rr = Math.min(dt / 2, dl / 2);
-          if (ctx.roundRect) ctx.roundRect(-dl / 2, -dt / 2, dl, dt, rr);
-          else ctx.rect(-dl / 2, -dt / 2, dl, dt);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        if (!live) { live = true; canvas.classList.add('is-live'); }
-        raf = requestAnimationFrame(frame);
-      }
-
-      let raf = 0;
-
-      // Hand the screen over to the contact section's own dot canvas. Muting
-      // is not just cosmetic - once faded out we stop simulating entirely,
-      // so the field costs nothing while you're reading the contact panel.
-      const contact = document.getElementById('contact');
-      if (contact) {
-        const scroller = document.querySelector('.snap-container');
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            muted = entry.intersectionRatio > 0.45;
-            canvas.classList.toggle('is-muted', muted);
-            if (muted) {
-              // Let the opacity transition finish before we stop painting.
-              clearTimeout(muteTimer);
-              muteTimer = setTimeout(() => {
-                if (muted && raf) { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); }
-              }, 700);
-            } else {
-              clearTimeout(muteTimer);
-              if (!raf && !document.hidden) raf = requestAnimationFrame(frame);
-            }
-          });
-        }, { root: scroller || null, threshold: [0, 0.45, 0.8] });
-        io.observe(contact);
-      }
-
-      window.addEventListener('pointermove', (e) => {
-        hasPointer = true; pointerX = e.clientX; pointerY = e.clientY;
-      }, { passive: true });
-      window.addEventListener('pointerleave', () => { hasPointer = false; }, { passive: true });
-
-      let resizeTimer = 0;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(build, 200);
-      }, { passive: true });
-
-      // Stop burning frames when the tab is hidden.
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-        else if (!raf && !muted) { t0 = performance.now() - 1000; raf = requestAnimationFrame(frame); }
-      });
-
-      build();
-      raf = requestAnimationFrame(frame);
-    }
-
     // Section headings light up word by word as they rise through the
     // viewport. Opacity, not colour, so it works on the dark About panel too.
     function initWordReveal() {
@@ -6783,6 +6805,145 @@
         dragHint.classList.add('is-hidden');
       }, 3000);
     });
+  
+    // SecureVault AI: a lock and key drawn in dots. The key slides in and twists, the shackle opens, and the
+    // lock's dots stream into the product's shield logo as the card rises. A click or tap skips it; Replay
+    // plays it again. Reduced motion, or no script, shows the card straight away.
+    (() => {
+      const stage = document.getElementById('svStage');
+      if (!stage) return;
+      const canvas = stage.querySelector('.sv-dots');
+      const card = stage.querySelector('.sv-card');
+      const frame = stage.querySelector('.sv-demo');
+      const mark = stage.querySelector('.sv-mark');
+      const replay = stage.querySelector('.sv-replay');
+      const nameEl = stage.querySelector('.sv-name');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      const reveal = () => {
+        stage.classList.add('done'); card.inert = false;
+        if (!frame.src) frame.src = frame.dataset.src;
+      };
+      if (still || !ctx || !window.Path2D) { reveal(); return; }
+      stage.classList.add('armed'); card.inert = true;   // no tabbing onto the hidden card (F1)
+      // the parts, in lock units (the body spans x 22-178, y 100-218; the keyhole is at 100,152)
+      const PARTS = {
+        body: (c) => { const p = new Path2D(); p.roundRect(22, 100, 156, 118, 26); p.arc(100, 152, 14, 0, 7); p.moveTo(94, 156); p.lineTo(100, 178); p.lineTo(106, 156); c.fill(p, 'evenodd'); },
+        shackle: (c) => { c.lineWidth = 16; c.lineCap = 'round'; c.stroke(new Path2D('M55 106 V70 a45 45 0 0 1 90 0 V100')); },
+        key: (c) => { const p = new Path2D('M56 147 h190 v10 h-190 Z M64 157 h9 v9 h7 v-9 h7 v13 h7 v-13 Z M236 143 h14 v18 h-14 Z'); p.arc(268, 152, 26, 0, 7); p.moveTo(285, 152); p.arc(276, 152, 9, 0, 7); c.fill(p, 'evenodd'); },
+      };
+      const COLOR = { body: '#2c4f8f', shackle: '#7fa6e3', key: '#d0902a' };
+      let W, H, k, ox, oy, dots, tx, ty, T, t0, raf = 0, playing = false;
+      const size = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        W = stage.clientWidth; H = stage.clientHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // as tall as the stage allows (the lock spans 195 units), but the turned key reaches 194 units right of it
+        // the open shackle reaches about 12 units above the lock's top (y 25), so budget 230 units of height
+        k = Math.min((Math.min(H, innerHeight) * 0.8) / 230, (W / 2 - 16) / 200);
+        ox = W / 2 - 100 * k; oy = Math.min(H / 2 - 110 * k, 40 + 15 * k);
+        mark.style.top = (oy + 121.5 * k) + 'px';
+        // the shield logo's centre, from layout offsets (the card's rise transform doesn't affect them)
+        let x = 0, y = 0;
+        for (let e = nameEl; e && e !== stage; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+        tx = x + nameEl.clientHeight * 0.5; ty = y + nameEl.clientHeight * 0.5;
+        // phones get a shorter cut
+        const f = W < 600 ? 0.6 : 1;
+        T = { key: 1000 * f, turn: 2000 * f, open: 2500 * f, stream: 3150 * f, card: 3250 * f, land: 4000 * f, end: 4350 * f };
+      };
+      const sample = () => {
+        const step = Math.max(5, Math.min(11, 3.6 * k)) / k, off = document.createElement('canvas');
+        off.width = 340; off.height = 240;
+        const c = off.getContext('2d', { willReadFrequently: true });
+        dots = [];
+        for (const [part, draw] of Object.entries(PARTS)) {
+          c.clearRect(0, 0, 340, 240); c.fillStyle = c.strokeStyle = '#000'; draw(c);
+          const px = c.getImageData(0, 0, 340, 240).data;
+          for (let y = step / 2; y < 240; y += step) for (let x = step / 2; x < 340; x += step) {
+            if (px[(Math.floor(y) * 340 + Math.floor(x)) * 4 + 3] < 128) continue;
+            dots.push({ part, x, y, d: Math.random() * 350, sx: (Math.random() - 0.5) * W * 0.6, sy: H + Math.random() * 120,
+              dd: Math.random() * 420, arc: 40 + Math.random() * 80, r: 0.8 + Math.random() * 0.25 });
+          }
+        }
+      };
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+      const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const back = (t) => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
+      const finish = () => {
+        cancelAnimationFrame(raf); raf = 0; playing = false;
+        ctx.clearRect(0, 0, W, H);
+        reveal(); stage.classList.add('landed'); replay.hidden = false;
+      };
+      const draw = (now) => {
+        const t = now - t0;
+        ctx.clearRect(0, 0, W, H);
+        const fk = T.end / 4350;
+        const slide = 190 * (1 - ease(clamp((t - T.key) / (1000 * fk))));
+        const turn = Math.cos(Math.PI * clamp((t - T.turn) / (450 * fk)));
+        const open = back(clamp((t - T.open) / (600 * fk)));
+        for (const p of dots) {
+          let x = p.x, y = p.y;
+          if (p.part === 'key') {
+            if (t < T.key) continue;
+            x += slide;
+            if (x < 100) continue;   // inside the keyhole
+            y = 152 + (y - 152) * turn;
+          } else if (p.part === 'shackle' && t > T.open) {
+            const a = 0.49 * open, dx = x - 145, dy = y - 106;
+            x = 145 + dx * Math.cos(a) - dy * Math.sin(a); y = 106 + dx * Math.sin(a) + dy * Math.cos(a) - 22 * open;
+          }
+          let sx = ox + x * k, sy = oy + y * k, alpha = 1, r = p.r * Math.max(1.8, 1.3 * k);
+          if (p.part !== 'key') {   // the lock rises out of scattered dots
+            const q = ease(clamp((t - p.d) / (900 * fk)));
+            sx += p.sx * (1 - q); sy += (p.sy - sy) * (1 - q); alpha = q;
+          }
+          // stream into the shield logo along a curve, shrinking as they arrive
+          const s = clamp((t - T.stream - p.dd * fk) / (750 * fk));
+          if (s > 0) {
+            if (s >= 1) continue;
+            const e = inOut(s);
+            sx += (tx - sx) * e; sy += (ty - sy) * e - Math.sin(Math.PI * e) * p.arc;
+            r *= 1 - 0.75 * e; alpha *= 1 - 0.4 * e;
+          }
+          ctx.globalAlpha = alpha; ctx.fillStyle = COLOR[p.part];
+          ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (t > T.card && !stage.classList.contains('done')) reveal();
+        if (t > T.land) stage.classList.add('landed');
+        if (t < T.end) raf = requestAnimationFrame(draw); else finish();
+      };
+      const play = () => {
+        stage.classList.remove('done', 'landed'); card.inert = true; replay.hidden = true;
+        size(); sample(); playing = true;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame((now) => { t0 = now; draw(now); });
+      };
+      size();
+      // start when the lock's centre reaches the middle of the screen, not when the stage's top edge appears (F5)
+      // or, failing that, once 30% of the stage is on screen (e.g. it was scrolled to with the lock above that band)
+      let started = false;
+      const io = new IntersectionObserver((entries) => {
+        if (started || !entries.some((e) => e.isIntersecting)) return;
+        started = true; io.disconnect(); io2.disconnect(); play();
+      }, { rootMargin: '-20% 0px -30% 0px' });
+      const io2 = new IntersectionObserver((entries) => {
+        if (started || !entries.some((e) => e.intersectionRatio >= 0.3)) return;
+        started = true; io.disconnect(); io2.disconnect(); play();
+      }, { threshold: 0.3 });
+      io.observe(mark); io2.observe(stage);
+      stage.addEventListener('pointerdown', () => { if (playing) finish(); });   // skip (F13)
+      replay.addEventListener('click', play);
+      let rw = innerWidth;
+      addEventListener('resize', () => {
+        if (innerWidth === rw) return;
+        rw = innerWidth;
+        if (playing) finish(); else size();   // a resize mid-intro would misplace the lock (F18)
+      });
+    })();
+
   </script>
   <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Demo Video">
     <div class="video-modal-backdrop" id="videoModalBackdrop"></div>
